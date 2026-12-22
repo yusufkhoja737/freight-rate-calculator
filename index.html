@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#133e36">
+  <meta name="description" content="Compare freight offers after deadhead, fuel, driver pay, tolls and time. Calculate a quote for a target profit per hour. Works offline.">
+  <link rel="icon" href="data:,">
+  <title>Freight Rate Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="calculator.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#123e35"/>
+          <path fill="#c8f480" d="M6 27 15 9h5L12 27zm10 0 8-18h6l-2.6 5H24l-1.5 3.6h4L24 22h-3.5l-2.1 5z"/>
+        </svg>
+        Freight Rate Calculator
+      </div>
+      <button id="open-guide" class="quiet" type="button" aria-label="How it works">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M9.1 9a3 3 0 1 1 4.6 2.6c-1.4.9-1.7 1.2-1.7 2.2M12 17h.01"/></svg>
+        <span>How it works</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="headline">
+      <h1>Compare loads</h1>
+      <div class="actions">
+        <button type="button" class="button" id="reset">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Reset
+        </button>
+        <button type="button" id="copy" class="button primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="8" width="11.5" height="13" rx="2"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v10A1.5 1.5 0 0 0 5 15.5h1"/></svg>
+          <span id="copy-label">Copy summary</span>
+        </button>
+      </div>
+    </div>
+    <noscript>Enable JavaScript in this browser to calculate freight rates.</noscript>
+    <div class="workspace">
+      <section class="panel loads" aria-labelledby="details-title">
+        <div class="input-row load-head">
+          <h2 id="details-title">Load details</h2>
+          <div><b class="badge a">A</b>Load A</div>
+          <div><b class="badge b">B</b>Load B</div>
+        </div>
+        <div id="fields"></div>
+        <div class="input-row totals"><span>Total distance</span><output id="a-miles"></output><output id="b-miles"></output></div>
+      </section>
+      <section class="panel costs" aria-labelledby="cost-title">
+        <div class="section-line"><h2 id="cost-title">Operating costs</h2><span>Both loads</span></div>
+        <div id="cost-fields"></div>
+      </section>
+      <section class="hero" aria-label="Hourly comparison" aria-live="polite" aria-atomic="true">
+        <svg class="landscape" viewBox="0 0 506 180" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="1"><stop stop-color="#123e35"/><stop offset="1" stop-color="#216359"/></linearGradient>
+            <linearGradient id="haze"><stop stop-color="#123e35"/><stop offset=".33" stop-color="#123e35" stop-opacity="0"/></linearGradient>
+            <g id="pine"><path d="M0 0-5 13h3l-6 12h4l-6 12H10L4 25h4L2 13h3z"/></g>
+            <g id="wheel"><circle r="8.6" fill="#0b2925" stroke="#143e32" stroke-width="1.2"/><circle r="4.6" fill="#a2b6a6"/><circle r="2.4" fill="#335b4e"/></g>
+          </defs>
+          <path fill="url(#sky)" d="M0 0h506v180H0z"/>
+          <circle cx="417" cy="74" r="43" fill="#d3f37c"/>
+          <path d="M310 53h43m-21-5h37m84-9h48M410 27h26" stroke="#f5f8d9" stroke-width="1.5" opacity=".45"/>
+          <path fill="#77a590" d="M160 145 259 85l20 9 28-14 36 12 31-25 14 9 33-16 19 13 40-17 26 9v115H160z"/>
+          <path fill="#488473" d="m160 144 50-6 113-43 28 11 48-21 17 9 47-15 43-6v107H160z"/>
+          <path fill="#336d5a" d="m180 155 108-40 61 14 78-21 79-15v87H180z"/>
+          <g fill="#1a5043"><use href="#pine" transform="translate(476 58) scale(2.4)"/><use href="#pine" transform="translate(494 40) scale(2.9)"/><use href="#pine" transform="translate(453 82) scale(1.5)"/><use href="#pine" transform="translate(238 98) scale(1.4)"/><use href="#pine" transform="translate(256 82) scale(1.7)"/><use href="#pine" transform="translate(283 94) scale(1.4)"/></g>
+          <path fill="#0e322c" d="M0 148h506v32H0z"/>
+          <path stroke="#629583" d="M0 148h506"/>
+          <path stroke="#90b09b" stroke-width="2" stroke-dasharray="36 20" d="M0 159h506"/>
+          <path fill="url(#haze)" d="M0 0h506v180H0z"/>
+          <g transform="translate(280 78)">
+            <path d="M3 49h148v12H3z" fill="#112e29"/>
+            <rect width="135" height="52" x="0" y="2" rx="2" fill="#e5ecda"/>
+            <rect x="2" y="4" width="130" height="44" rx="1.5" fill="#f5f4df"/>
+            <path d="M2 46h131v4H2z" fill="#abc2b1"/>
+            <path d="M2 49h130" stroke="#ba6539" stroke-width="1.7" stroke-dasharray="7 7"/>
+            <path d="M4 5v41m125-41v41M25 5v41M46 5v41m21-41v41M88 5v41m21-41v41" stroke="#d9dfca"/>
+            <path d="M0 52v7m134-7v7M95 54v8h4" fill="none" stroke="#678477" stroke-width="2"/>
+            <path d="M106 54h29v6h-29z" fill="#93ab9c"/>
+            <g transform="translate(65 26) skewX(-25)" fill="#387264"><path d="M-12-8h7v16h-7zm11 0h14v5H5v3h6v4H5v4h-6z"/></g>
+            <path fill="#cfed7c" d="M139 54V7q17-2 24 13l9 17 15 3q6 1 6 10v8h-54z"/>
+            <path fill="#2b594e" d="M154 23h9l6 14h-15z"/>
+            <path fill="#a2be61" d="M141 8h7v39h-7zm1 39h49v9h-49z"/>
+            <path d="M151 22v28h19v-9M155 40h4m15-3v-8h-2" stroke="#668545" fill="none" stroke-width="1.2"/>
+            <path d="M132 55h60v5h-60z" fill="#112e29"/>
+            <path d="M140 51h25v8h-25zm49 0h7v6h-7z" fill="#e8ecda"/>
+            <path d="M189 44h4v4h-4z" fill="#fffcc0"/>
+            <use href="#wheel" x="16" y="60"/><use href="#wheel" x="35" y="60"/>
+            <use href="#wheel" x="111" y="60"/><use href="#wheel" x="130" y="60"/><use href="#wheel" x="177" y="60"/>
+          </g>
+        </svg>
+        <div class="hero-text">
+          <div id="verdict"></div>
+          <div class="result" id="winner"></div>
+          <div id="reason"></div>
+        </div>
+      </section>
+      <section class="panel compare" aria-labelledby="comparison">
+        <table>
+          <thead><tr><th id="comparison" scope="col">Breakdown</th><th scope="col"><b class="badge a">A</b></th><th scope="col"><b class="badge b">B</b></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="quote">
+          <div id="goal"></div>
+          <div class="quote-values">
+            <span>Minimum quote</span>
+            <output aria-label="Load A minimum quote" id="a-quote"></output>
+            <output aria-label="Load B minimum quote" id="b-quote"></output>
+          </div>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Inputs stay on this device</span>
+      <span>USD &middot; US gallons &middot; Sample loads on reset</span>
+    </footer>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <div class="section-line"><h2 id="guide-title">How it works</h2><button class="quiet" aria-label="Close" autofocus>×</button></div>
+      <p>Compare two offers for the same truck. Replace the example values with your own. Use 0 for a cost you do not have. Rates and distances are illustrative.</p>
+      <h3>Count every mile and hour</h3>
+      <p>Enter total pay to the truck, including any confirmed surcharges. Add all empty miles attributable to the trip. Trip time runs from leaving for pickup until the truck is available again. Include waits, breaks and overnight stops. Enter 90 minutes as 1.5 hours.</p>
+      <p>Loaded RPM divides gross pay by loaded miles. All-mile RPM divides it by loaded plus empty miles.</p>
+      <h3>Estimate the costs</h3>
+      <p>Fuel equals total miles divided by MPG times the diesel price. Driver pay and other truck costs apply to every mile. Include maintenance and any allocated fixed costs in other truck costs. Add trip-specific charges like tolls or lumpers once per trip. Avoid counting any expense twice.</p>
+      <h3>Compare the returns</h3>
+      <p>Estimated profit is gross pay minus the listed expenses, before taxes and any unlisted costs. Margin divides profit by gross pay. The comparison uses profit per trip hour, rounded to cents. A smaller loss still means a loss.</p>
+      <p>The minimum quote covers all listed expenses plus your target profit for every trip hour. Set the target to zero to see break-even.</p>
+      <button class="button primary">Got it</button>
+    </form>
+  </dialog>
+  <dialog id="manual-copy" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Copy summary</h2>
+      <p>Select the text and copy it to your clipboard.</p>
+      <textarea aria-label="Load comparison summary" rows="12" readonly></textarea>
+      <button class="button primary">Close</button>
+    </form>
+  </dialog>
+</body>
+</html>
